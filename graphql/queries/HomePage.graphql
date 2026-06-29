@@ -1,0 +1,18 @@
+query HomePage {
+  storeConfig {
+    store_name
+  }
+  cmsPage(identifier: "home") {
+    content
+  }
+  categories(filters: { parent_id: { eq: "2" } }) {
+    items {
+      ...CategoryCard
+    }
+  }
+  featuredProducts: products(filter: { name: { match: "%25" } }, sort: { position: ASC }, pageSize: 8) {
+    items {
+      ...ProductCard
+    }
+  }
+}

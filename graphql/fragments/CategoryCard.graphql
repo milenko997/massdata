@@ -1,0 +1,8 @@
+fragment CategoryCard on CategoryTree {
+  uid
+  name
+  url_key
+  image
+  children_count
+  product_count
+}

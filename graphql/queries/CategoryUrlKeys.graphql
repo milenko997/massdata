@@ -1,0 +1,13 @@
+query CategoryUrlKeys {
+  categories(filters: { parent_id: { eq: "2" } }) {
+    items {
+      url_key
+      children {
+        url_key
+        children {
+          url_key
+        }
+      }
+    }
+  }
+}

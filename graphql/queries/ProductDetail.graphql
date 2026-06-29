@@ -1,0 +1,76 @@
+query ProductDetail($urlKey: String!) {
+  products(filter: { url_key: { eq: $urlKey } }) {
+    items {
+      uid
+      sku
+      name
+      url_key
+      stock_status
+      description {
+        html
+      }
+      short_description {
+        html
+      }
+      media_gallery {
+        url
+        label
+        position
+      }
+      price_range {
+        minimum_price {
+          regular_price {
+            value
+            currency
+          }
+          final_price {
+            value
+            currency
+          }
+        }
+      }
+      categories {
+        uid
+        name
+        url_key
+      }
+      ... on PhysicalProductInterface {
+        weight
+      }
+      ... on ConfigurableProduct {
+        configurable_options {
+          id
+          attribute_code
+          label
+          values {
+            uid
+            label
+          }
+        }
+        variants {
+          attributes {
+            code
+            uid
+            value_index
+          }
+          product {
+            sku
+            stock_status
+            price_range {
+              minimum_price {
+                regular_price {
+                  value
+                  currency
+                }
+                final_price {
+                  value
+                  currency
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

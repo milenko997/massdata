@@ -1,0 +1,18 @@
+query MainMenu {
+  storeConfig {
+    store_name
+    copyright
+  }
+  categories(filters: { parent_id: { eq: "2" } }) {
+    items {
+      uid
+      name
+      url_key
+      children {
+        uid
+        name
+        url_key
+      }
+    }
+  }
+}

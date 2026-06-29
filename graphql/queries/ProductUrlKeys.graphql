@@ -1,0 +1,8 @@
+query ProductUrlKeys($pageSize: Int!, $currentPage: Int!) {
+  products(filter: { name: { match: "%25" } }, pageSize: $pageSize, currentPage: $currentPage) {
+    total_count
+    items {
+      url_key
+    }
+  }
+}
